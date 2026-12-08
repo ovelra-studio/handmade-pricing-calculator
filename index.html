@@ -1,0 +1,244 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'"><title>Handmade Pricing Calculator</title>
+<style>:root{--ink:#35292d;--berry:#793d51;--deep:#603044;--line:#d9cfc4;--paper:#fffcf7;--muted:#675960;color:var(--ink);background:#f7f2e9;font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0}main{width:min(1160px,100%);padding:0 clamp(14px,4vw,44px) 60px;margin:auto}h1,h2,h3,p{margin:0}h1,h2,h3,.hero strong{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif}h1{font-size:clamp(22px,3vw,40px);letter-spacing:-.035em;line-height:1.05;font-weight:500}.mast,.brand,.bar,.actions,nav,.stat{display:flex;align-items:center;gap:10px}.mast,.bar,.stat{justify-content:space-between}.mast{min-height:88px;border-bottom:1px solid var(--line);gap:12px}.brand{gap:13px}.mark{font-size:34px;color:var(--berry);line-height:1}.switch{flex-shrink:0}.switch small:not(:empty){display:block;max-width:125px}.work{margin-top:22px}.hero{background:#783e52;color:#fff5e9;border-radius:16px;padding:24px;position:relative;isolation:isolate;overflow:hidden;box-shadow:inset 0 0 0 1px #693346}.hero:before{content:"";position:absolute;inset:7px;border:1px dashed #b9809080;border-radius:11px;pointer-events:none}.thread{position:absolute;right:12px;top:12px;width:92px;color:#efc9ba;pointer-events:none}.thread svg{display:block;width:100%}#headline{display:block;font:italic 16px/1.3 Georgia,serif;padding-right:80px;margin-bottom:18px}.metrics{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px 24px}.metrics>div{min-width:0}.metrics span{display:block;font-size:13px}.hero strong{font-variant-numeric:lining-nums tabular-nums;display:block;line-height:1.04}#suggest{font-size:clamp(48px,6vw,74px);letter-spacing:-.045em;font-weight:500}#floor{font-size:26px;font-weight:500}#summary{display:block;border-top:1px solid #b77d8e;margin-top:16px;padding-top:10px;color:#fff2eb;font-size:13px}.rail,.editor,.panel,.material{min-width:0;overflow-wrap:anywhere}#demo{background:transparent;border:0;color:var(--berry);padding-left:3px;font-size:14px}button,input,textarea,select{font:inherit;color:inherit}button,select,input,textarea{border:1px solid #bbaead;border-radius:8px;background:var(--paper);padding:9px 12px}button{font-weight:600;cursor:pointer;min-height:44px}button:enabled:hover,summary:hover{background:#f4e9e9}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #98475f;outline-offset:3px}nav{gap:3px;background:#eae2d9;padding:4px;border-radius:12px}nav button{border:1px solid transparent;background:transparent;flex:1;padding:6px 3px;font-size:14px;line-height:1.25;color:#5c4d51}nav button[aria-pressed=true]{background:#fffaf4;color:#73354c;box-shadow:0 1px 5px #41263020;border-color:#d5c4bf}.panel{padding:clamp(16px,3vw,30px);margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}h2{font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.03em;font-weight:500}h3{font-size:21px;font-weight:500;line-height:1.25}.panel>*+*,.section>*+*{margin-top:14px}.section{border-top:1px solid var(--line);padding-top:18px}.bar,.actions{flex-wrap:wrap}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fields label,label{display:block;font-size:14px;font-weight:600;color:#514148;min-width:0}input,textarea,select{display:block;margin-top:5px;width:100%;min-width:0;min-height:44px;font-size:16px;font-weight:400;background:#fffdfa}.hint,small{font-size:14px;color:var(--muted)}.material{background:#f6f0e8;border:1px solid #e2d8cc;border-radius:10px;padding:14px;margin-top:12px}.share{color:var(--berry);font-size:14px}.material .fields{margin-top:8px}.wide{grid-column:1/-1}.remove{font-size:13px;background:transparent;border:0;text-decoration:underline}.primary,#copy{background:var(--berry);border-color:var(--berry);color:white}.primary:enabled:hover,#copy:enabled:hover{background:var(--deep)}.stat{border-bottom:1px dashed var(--line);padding:7px 0}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}#pricing .section:has(#quote){background:#f5ecee;padding:18px;border-radius:12px;border:1px solid #d8bdc7}#copy{width:100%}textarea{line-height:1.65;resize:vertical}.good,.warn,.bad{padding:12px;border-radius:7px}.good{background:#e9eee4;color:#36472f}.warn{background:#fff0cf;color:#674a14}.bad,.message{color:#812e38}.bad{background:#fae0e1;border-left:4px solid #983e50}.message:empty,#copied:empty{display:none}#profit{font-variant-numeric:tabular-nums}[hidden]{display:none!important}
+@media(min-width:800px){.work{display:grid;grid-template-columns:minmax(230px,.78fr) minmax(0,1.6fr);gap:22px;align-items:start}.rail{position:sticky;top:16px}.metrics{display:block}.metrics>div+div{margin-top:16px}#headline{padding-right:70px;margin-bottom:30px}.thread{width:88px}.hero{padding:28px}.material .fields{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.mast{min-height:78px}.work{margin-top:14px}.hero{padding:18px}.thread{width:72px;top:8px}.metrics{gap:12px 22px}.metrics div+div{max-width:42%}.metrics span{font-size:12px}.brand{gap:7px}.mark{font-size:26px}#headline{max-width:100%;margin-bottom:12px}#language{font-size:13px;padding:6px 9px}#floor{font-size:23px}#demo{min-height:44px}.bar button{font-size:13px}.actions{flex-wrap:wrap}.section{padding-top:16px}.panel{padding:16px}.fields{gap:9px}.fields label{font-size:13px}.material{padding:12px}}
+@media(max-width:520px){#recipe>.fields{grid-template-columns:1fr}.metrics{align-items:flex-start}.metrics>div+div{padding-top:2px}.metrics>div+div span{max-width:105px}.thread{width:59px}.hero #summary{line-height:1.65;text-wrap:pretty}}.fields label{display:flex;flex-direction:column}.fields label input{margin-top:auto}.fields label span{padding-bottom:4px}
+</style><main><header class="mast"><div class="brand"><span class="mark" aria-hidden="true">✿</span><h1><span data-t="0">Handmade Pricing Calculator</span></h1></div><div class="switch"><button type="button" id="language" lang="zh-CN">简体中文</button><small id="langMsg" role="status"></small></div></header><div class="work"><div class="rail">
+<section class="hero"><div class="thread"><svg aria-hidden="true" focusable="false" viewBox="0 0 116 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-19 54 46)"><ellipse cx="54" cy="24" rx="23" ry="7"/><ellipse cx="54" cy="24" rx="6" ry="2"/><path d="M32 26v4q0 7 22 7t22-7v-4M37 34v31m34-31v31m-34-3q-8 2-8 7 0 8 25 8t25-8q0-5-8-7M29 69v4q0 9 25 9t25-9v-4"/><path d="M38 38q14 8 32 2m-32 3q15 8 32 2m-32 3q16 7 32 1m-32 3q16 7 32 1m-32 3q17 7 32 1m-32 3q16 7 32 1m-32 3q16 7 32 1"/></g><path d="M73 67c10 18 31 15 31 4 0-9-20-5-18 8 2 11 19 11 26 7M15 49l-4 1m7-8-3-3m5 17-3 3"/></svg></div><span id="headline"><span data-t="2">Current recipe</span></span><div class="metrics"><div><span data-t="4">Suggested price per item</span><strong id="suggest">—</strong></div><div><span data-t="3">Break-even price per item</span><strong id="floor">—</strong></div></div><small id="summary"></small></section><button id="demo"><span aria-hidden="true">↻</span> <span data-t="1">Load fictional nail set</span></button></div><div class="editor">
+<nav aria-label="Calculator sections" data-aria-label="5"><button data-tab="recipe"><span data-t="6">Cost recipe</span></button><button data-tab="pricing"><span data-t="7">Price & quote</span></button><button data-tab="library"><span data-t="8">Recipe library</span></button></nav>
+<section id="recipe" class="panel"><div class="bar"><h2><span data-t="9">Batch recipe</span></h2><button id="fresh"><span data-t="10">Start a blank recipe</span></button></div><div class="fields"><label><span data-t="11">Product name</span><input id="product" maxlength="100"></label><label><span data-t="12">Finished items per batch</span><input id="batch" inputmode="numeric"></label></div>
+<div class="section"><div class="bar"><h3><span data-t="13">Material costs</span></h3><button id="add"><span data-t="14">+ Add material</span></button></div><p class="hint"><span data-t="15">Enter what you paid for the whole pack. Use the same unit for pack size and quantity used, with up to four decimal places.</span></p><div id="materials"></div></div>
+<div class="section"><h3><span data-t="16">Time and other batch costs</span></h3><div class="fields"><label><span data-t="17">Total making time (minutes)</span><input id="minutes" inputmode="decimal"></label><label><span data-t="18">Hourly rate</span><input id="rate" inputmode="decimal"></label><label><span data-t="19">Packaging cost</span><input id="pack" inputmode="decimal"></label><label><span data-t="20">Other batch expenses</span><input id="misc" inputmode="decimal"></label></div><p class="hint"><span data-t="21">Enter totals for the whole batch. If your material usage already includes waste, count it there only. Enter 0 for costs that do not apply.</span></p></div><p class="message" id="errRecipe" role="status"></p><button class="primary" data-go="pricing"><span data-t="22">Review price & quote →</span></button></section>
+<section id="pricing" class="panel" hidden><h2><span data-t="7">Price & quote</span></h2><div class="fields"><label><span data-t="23">Target profit margin (%)</span><input id="target" inputmode="decimal"></label><label><span data-t="24">Currency (optional)</span><input id="currency" maxlength="12" placeholder="Code or symbol" data-placeholder="25"></label></div>
+<details open><summary><span data-t="26">Batch cost breakdown</span></summary><div id="breakdown"></div><p class="hint"><span data-t="27">Material cost = pack price × quantity used ÷ pack size. Labor = minutes × hourly rate ÷ 60. Each cost is rounded to two decimals before adding. Break-even price = batch cost ÷ items. Suggested price = batch cost ÷ items ÷ (1 − target margin), using the margin as a decimal. Both unit prices round up to two decimals.</span></p></details>
+<div class="section"><h3><span data-t="28">Try a selling price</span></h3><label><span data-t="29">Your price per item (optional)</span><input id="offer" inputmode="decimal" placeholder="Defaults to suggested price" data-placeholder="30"></label><p id="profit"></p><label><span data-t="31">Shipping for the order (optional)</span><input id="ship" inputmode="decimal" placeholder="0.00"></label><p class="hint"><span data-t="32">The quote covers the whole batch. Shipping is charged at cost and excluded from product profit.</span></p></div><p class="message" id="errPrice" role="status"></p>
+<div class="section"><h3><span data-t="33">Customer quote</span></h3><textarea id="quote" readonly rows="6" aria-label="Customer quote preview" data-aria-label="34"></textarea><button class="primary" id="copy"><span data-t="35">Copy customer quote</span></button><p id="copied" role="status"></p></div></section>
+<section id="library" class="panel" hidden><h2><span data-t="36">My recipes</span></h2><p class="hint"><span data-t="37">Save material quantities, making time, costs and target margin. Trial prices and shipping apply only to the current quote.</span></p><label><span data-t="38">Recipe name</span><input id="plan" maxlength="100"></label><div class="actions"><button class="primary" id="save"><span data-t="39">Save on this device</span></button><button id="export"><span data-t="40">Export recipe as JSON</span></button></div><div class="section"><label><span data-t="41">Recipes on this device</span><select id="saved"></select></label><button id="load"><span data-t="42">Load selected recipe</span></button></div><div class="section"><button type="button" id="pick"><span data-t="43">Import a JSON backup</span></button><input hidden type="file" id="import" accept=".json,application/json"><small><span data-t="44">An imported recipe is ready to price. Choose “Save on this device” to keep it. Export your recipes before moving the HTML file or switching browsers.</span></small></div><p class="message" role="status" id="notice"></p></section>
+</div></div><template id="material"><article class="material"><div class="bar"><strong class="share"></strong><button class="remove"><span data-t="45">Remove material</span></button></div><div class="fields"><label class="wide"><span data-t="46">Material name</span><input data-k="name" maxlength="100"></label><label><span data-t="47">Pack price</span><input data-k="price" inputmode="decimal"></label><label><span data-t="48">Unit</span><input data-k="unit" maxlength="20" placeholder="e.g. g, ml, pieces" data-placeholder="49"></label><label><span data-t="50">Pack size</span><input data-k="capacity" inputmode="decimal"></label><label><span data-t="51">Quantity used</span><input data-k="used" inputmode="decimal"></label></div></article></template></main>
+<script>
+'use strict';
+const en={
+ "手作成本定价工作台": "Handmade Pricing Calculator",
+ "载入虚构穿戴甲示例": "Load fictional nail set",
+ "当前方案": "Current recipe",
+ "单件成本底线": "Break-even price per item",
+ "建议单件售价": "Suggested price per item",
+ "工作区": "Calculator sections",
+ "成本配方": "Cost recipe",
+ "试价与报价": "Price & quote",
+ "方案库": "Recipe library",
+ "本批配方": "Batch recipe",
+ "新建空白配方": "Start a blank recipe",
+ "产品名称": "Product name",
+ "本批成品件数": "Finished items per batch",
+ "材料分摊": "Material costs",
+ "＋ 添加材料": "+ Add material",
+ "按整包采购价分摊。整包容量和本批用量使用同一单位，可填至 4 位小数。": "Enter what you paid for the whole pack. Use the same unit for pack size and quantity used, with up to four decimal places.",
+ "本批工时与杂费": "Time and other batch costs",
+ "制作总时长（分钟）": "Total making time (minutes)",
+ "时薪": "Hourly rate",
+ "包装费": "Packaging cost",
+ "其他实际杂费": "Other batch expenses",
+ "包装与杂费均填整批金额。损耗已算入材料用量时，请勿再次计入杂费。无费用填 0。": "Enter totals for the whole batch. If your material usage already includes waste, count it there only. Enter 0 for costs that do not apply.",
+ "查看试价与报价 →": "Review price & quote →",
+ "目标利润率（%）": "Target profit margin (%)",
+ "币种（选填）": "Currency (optional)",
+ "代码或符号": "Code or symbol",
+ "本批成本明细": "Batch cost breakdown",
+ "材料费 = 采购价 × 用量 ÷ 整包容量。人工费 = 分钟 × 时薪 ÷ 60。各项四舍五入到分后合计。成本底线 = 总成本 ÷ 件数；建议售价 = 总成本 ÷ 件数 ÷（1 − 目标利润率），两者均向上取到分。": "Material cost = pack price × quantity used ÷ pack size. Labor = minutes × hourly rate ÷ 60. Each cost is rounded to two decimals before adding. Break-even price = batch cost ÷ items. Suggested price = batch cost ÷ items ÷ (1 − target margin), using the margin as a decimal. Both unit prices round up to two decimals.",
+ "试算成交价": "Try a selling price",
+ "实际单件报价（选填）": "Your price per item (optional)",
+ "留空采用建议售价": "Defaults to suggested price",
+ "整单代收邮费（选填）": "Shipping for the order (optional)",
+ "按整批成品报价。邮费按实付金额向客户等额收取，不计入商品利润。": "The quote covers the whole batch. Shipping is charged at cost and excluded from product profit.",
+ "客户报价": "Customer quote",
+ "客户报价预览": "Customer quote preview",
+ "复制客户报价": "Copy customer quote",
+ "我的成本方案": "My recipes",
+ "保存材料用量、制作工时、费用与目标利润率。试报价和订单邮费仅用于当前订单。": "Save material quantities, making time, costs and target margin. Trial prices and shipping apply only to the current quote.",
+ "方案名称": "Recipe name",
+ "保存到本机": "Save on this device",
+ "导出当前方案 JSON": "Export recipe as JSON",
+ "本机已存方案": "Recipes on this device",
+ "载入所选方案": "Load selected recipe",
+ "从 JSON 备份载入": "Import a JSON backup",
+ "导入后可直接试价，也可点击「保存到本机」。更换浏览器或移动 HTML 前，请导出需保留的方案。": "An imported recipe is ready to price. Choose “Save on this device” to keep it. Export your recipes before moving the HTML file or switching browsers.",
+ "移除材料": "Remove material",
+ "材料名称": "Material name",
+ "整包采购价": "Pack price",
+ "计量单位": "Unit",
+ "如 g、ml、个": "e.g. g, ml, pieces",
+ "整包容量 / 数量": "Pack size",
+ "本批使用量": "Quantity used",
+ "虚构示例 · 雾粉穿戴甲": "Dusty rose press-on set (fictional)",
+ "透明甲胚": "Clear nail tips",
+ "片": "tips",
+ "调色凝胶": "Tinted gel",
+ "请检查「": "Check “",
+ "」：须填非负": "”: enter a nonnegative ",
+ "数，最多 ": "number with up to ",
+ " 位小数": " decimal places",
+ "整数": "whole number",
+ "，整数部分最多 12 位。": " and at most 12 digits before the decimal point.",
+ "请填写产品名称。": "Enter a product name.",
+ "成品件数须大于零。": "Enter at least one finished item.",
+ "材料 ": "Material ",
+ "请补齐名称和计量单位，或移除该行。": " needs a name and unit. Complete it or remove the material.",
+ "采购价": " pack price",
+ "整包容量": " pack size",
+ "用量": " quantity used",
+ "的整包容量须大于零。": " must have a pack size greater than zero.",
+ "总时长": "Making time",
+ "其他杂费": "Other expenses",
+ "目标利润率": "Target profit margin",
+ "目标利润率须低于 100%。": "Target profit margin must be below 100%.",
+ "新配方": "New recipe",
+ " · 待核算": " · pending",
+ "本批分摊 ": "Batch share: ",
+ "本批 ": "Batch quantity: ",
+ " 件 · 总成本 ": " · Total cost: ",
+ " · 目标利润率 ": " · Target margin: ",
+ "材料": "Materials",
+ "人工": "Labor",
+ "包装": "Packaging",
+ "本批总成本": "Total batch cost",
+ "实际单件报价": "Price per item",
+ "邮费": "Shipping",
+ "无收入，无法计算": "undefined (no sales revenue)",
+ "低于成本 · 本批预计亏损 ": "Below cost · Estimated batch loss: ",
+ "本批预计利润 ": "Estimated batch profit: ",
+ " ｜ 利润率 ": " · Profit margin: ",
+ "手作订单报价": "Handmade order quote",
+ " 件 × ": " × ",
+ "商品小计：": "Item subtotal: ",
+ "邮费：": "Shipping: ",
+ "合计：": "Total: ",
+ "虚构穿戴甲配方": "Fictional press-on nail recipe",
+ "客户报价已复制。": "Customer quote copied.",
+ "已选中客户报价，请使用系统复制。": "Quote selected. Use your device’s Copy command.",
+ "方案名称或备份格式无效。": "Enter a recipe name and use a valid version 1 backup.",
+ "配方字段不完整。": "The recipe is missing required fields.",
+ "本地方案格式异常。": "The local recipe data is invalid.",
+ "暂无已存方案": "No saved recipes",
+ "操作未完成：": "Action failed: ",
+ " 可使用 JSON 备份。": " You can use a JSON backup.",
+ "覆盖本机同名方案「": "Replace the saved recipe “",
+ "」？": "”?",
+ "未能核实保存结果。": "The save could not be verified.",
+ "已保存到本机：": "Saved on this device: ",
+ "未找到该方案。": "Recipe not found.",
+ "已发起 JSON 下载，请在下载列表确认。": "JSON download started. Check your downloads.",
+ "文件过大。": "The file is too large.",
+ "已载入备份：": "Imported recipe: ",
+ "。可查看配方或保存到本机。": ". Review it or save it on this device.",
+ "导入失败：": "Import failed: ",
+ "本地方案不可用，可用 JSON 导入和导出。": "Local recipes are unavailable. Use JSON import and export.",
+ "低于目标利润率": "Below target margin",
+ "语言偏好仅在本次打开时有效。": "Language preference applies to this session only.",
+ "无法读取或写入本地数据。": "Local data could not be read or written.",
+ "请选择有效的 JSON 配方备份。": "Choose a valid JSON recipe backup."
+};
+let lang='en';try{if(localStorage.getItem('handcraft.language')==='zh-CN')lang='zh-CN'}catch{}
+const T=key=>lang==='en'?en[key]:key;
+const labels=Object.keys(en);
+function localize(root){
+ for(const [data,attr] of [['t',null],['aria-label','aria-label'],['placeholder','placeholder']]){
+ for(const el of root.querySelectorAll('[data-'+data+']')){
+ const s=T(labels[el.getAttribute('data-'+data)]);if(attr)el.setAttribute(attr,s);else el.textContent=s;
+ }}}
+function languageUI(){
+ document.documentElement.lang=lang;document.title=T('手作成本定价工作台');localize(document);
+ const next=lang==='en'?'zh-CN':'en';$('language').lang=next;$('language').textContent=next==='en'?'English':'简体中文';
+ document.querySelectorAll('[data-sample]').forEach(el=>el.value=T(el.dataset.sample));
+}
+function applySample(){
+ apply(sample(),T('虚构穿戴甲配方'));const rows=$('materials').children;
+ for(const [el,key] of [[$('product'),'虚构示例 · 雾粉穿戴甲'],[$('plan'),'虚构穿戴甲配方'],[rows[0].querySelector('[data-k=name]'),'透明甲胚'],[rows[0].querySelector('[data-k=unit]'),'片'],[rows[1].querySelector('[data-k=name]'),'调色凝胶']])el.dataset.sample=key;
+}
+
+const $=id=>document.getElementById(id), fields=['product','batch','minutes','rate','pack','misc','target','currency'], keys=['name','price','unit','capacity','used'];
+const empty={product:'',batch:'1',minutes:'0',rate:'0',pack:'0',misc:'0',target:'40',currency:'',rows:[]};
+const sample=()=>({...empty,product:T("虚构示例 · 雾粉穿戴甲"),minutes:'60',rate:'24',pack:'1.50',rows:[{name:T("透明甲胚"),price:'18',unit:T("片"),capacity:'120',used:'10'},{name:T("调色凝胶"),price:'12',unit:'ml',capacity:'10',used:'2.5'}]});
+const storeKey='handcraft.pricing.recipes.v1';
+function scaled(raw,places,label){
+ const s=raw.trim(),pattern=places?new RegExp('^\\d{1,12}(?:\\.\\d{1,'+places+'})?$'):/^\d{1,12}$/;
+ if(!pattern.test(s))throw Error(T("请检查「")+label+T("」：须填非负")+(places?T("数，最多 ")+places+T(" 位小数"):T("整数"))+T("，整数部分最多 12 位。"));
+ const [whole,fraction='']=s.split('.');
+ return BigInt(whole+fraction.padEnd(places,'0'));
+}
+function ceil(a,b){return (a+b-1n)/b}
+function round(a,b){return (2n*a+b)/(2n*b)}
+function fixed(n){return (n<0n?'−':'')+(n<0n?-n:n)/100n+'.'+String((n<0n?-n:n)%100n).padStart(2,'0')}
+function money(n){return ($('currency').value.trim()+' '+fixed(n)).trim()}
+function read(){const data=Object.fromEntries(fields.map(k=>[k,$(k).value]));data.rows=Array.from($('materials').children,row=>Object.fromEntries(keys.map(k=>[k,row.querySelector('[data-k="'+k+'"]').value])));return data}
+function calc(d){
+ if(!d.product.trim())throw Error(T("请填写产品名称。"));
+ const count=scaled(d.batch,0,T("本批成品件数"));if(!count)throw Error(T("成品件数须大于零。"));
+ const parts=d.rows.map((r,i)=>{const label=T("材料 ")+(i+1);
+ if(!r.name.trim()||!r.unit.trim())throw Error(label+T("请补齐名称和计量单位，或移除该行。"));
+ const price=scaled(r.price,2,label+T("采购价")),cap=scaled(r.capacity,4,label+T("整包容量")),used=scaled(r.used,4,label+T("用量"));
+ if(!cap)throw Error(label+T("的整包容量须大于零。"));return round(price*used,cap)});
+ const mat=parts.reduce((a,b)=>a+b,0n),labor=round(scaled(d.minutes,4,T("总时长"))*scaled(d.rate,2,T("时薪")),600000n);
+ const pack=scaled(d.pack,2,T("包装费")),misc=scaled(d.misc,2,T("其他杂费")),target=scaled(d.target,2,T("目标利润率"));
+ if(target>=10000n)throw Error(T("目标利润率须低于 100%。"));
+ const total=mat+labor+pack+misc;
+ return {parts,mat,labor,pack,misc,total,count,target,floor:ceil(total,count),suggest:ceil(total*10000n,count*(10000n-target))};
+}
+function row(data={}){
+ const node=$('material').content.firstElementChild.cloneNode(true);
+ for(const k of keys)node.querySelector('[data-k="'+k+'"]').value=data[k]||'';
+ localize(node);node.querySelector('button').onclick=()=>{node.remove();refresh()};$('materials').append(node);
+}
+function show(id){for(const b of document.querySelectorAll('[data-tab]')){const on=b.dataset.tab===id;$(b.dataset.tab).hidden=!on;b.setAttribute('aria-pressed',on)}}
+function apply(d,name){document.querySelectorAll('[data-sample]').forEach(el=>delete el.dataset.sample);fields.forEach(k=>$(k).value=d[k]);$('materials').replaceChildren();d.rows.forEach(row);$('plan').value=name;$('offer').value='';$('ship').value='';$('notice').textContent='';refresh()}
+function refresh(){
+ $('headline').textContent=$('product').value.trim()||T("新配方");$('errRecipe').textContent=$('errPrice').textContent=$('copied').textContent='';
+ $('quote').value='';$('copy').disabled=true;$('profit').textContent='';$('profit').className='';
+ $('floor').textContent=$('suggest').textContent='—';$('breakdown').replaceChildren();
+ const shares=[...document.querySelectorAll('.share')];shares.forEach((s,i)=>s.textContent=T("材料 ")+(i+1)+T(" · 待核算"));
+ let c;try{c=calc(read())}catch(e){$('summary').textContent=$('errRecipe').textContent=$('errPrice').textContent=e.message;return}
+ shares.forEach((s,i)=>s.textContent=T("本批分摊 ")+money(c.parts[i]));
+ $('floor').textContent=money(c.floor);$('suggest').textContent=money(c.suggest);
+ $('summary').textContent=T("本批 ")+c.count+T(" 件 · 总成本 ")+money(c.total)+T(" · 目标利润率 ")+$('target').value+'%';
+ for(const [label,n] of [[T("材料"),c.mat],[T("人工"),c.labor],[T("包装"),c.pack],[T("其他杂费"),c.misc],[T("本批总成本"),c.total]]){
+ const line=document.createElement('div'),value=document.createElement('b');line.className='stat';line.append(label,value);value.textContent=money(n);$('breakdown').append(line)}
+ try{
+ const offer=$('offer').value.trim(),ship=$('ship').value.trim(),price=offer?scaled(offer,2,T("实际单件报价")):c.suggest,post=ship?scaled(ship,2,T("邮费")):0n;
+ const revenue=price*c.count,profit=revenue-c.total;
+ const below=revenue>0n && profit*10000n<revenue*c.target;
+ const percent=revenue?fixed((profit<0n?-1n:1n)*round((profit<0n?-profit:profit)*10000n,revenue))+'%':T("无收入，无法计算");
+ $('profit').className=profit<0n?'bad':below?'warn':'good';$('profit').textContent=(profit<0n?T("低于成本 · 本批预计亏损 "):T("本批预计利润 "))+money(profit<0n?-profit:profit)+T(" ｜ 利润率 ")+percent+(profit>=0n&&below?' · '+T("低于目标利润率"):'');
+ const lines=[T("手作订单报价"),$('product').value.trim(),c.count+T(" 件 × ")+money(price),T("商品小计：")+money(revenue)];
+ if(ship)lines.push(T("邮费：")+money(post));lines.push(T("合计：")+money(revenue+post));$('quote').value=lines.join('\n');$('copy').disabled=false;
+ }catch(e){$('errPrice').textContent=e.message}
+}
+document.querySelectorAll('[data-tab],[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.tab||b.dataset.go));
+for(const id of ['recipe','pricing'])$(id).addEventListener('input',refresh);
+$('demo').onclick=()=>{applySample();show('recipe')};
+$('fresh').onclick=()=>{apply(empty,'');show('recipe');$('product').focus()};
+$('add').onclick=()=>{row();refresh();$('materials').lastElementChild.querySelector('input').focus()};
+$('copy').onclick=async()=>{const q=$('quote'),s=q.value;try{await navigator.clipboard.writeText(s);if(q.value===s)$('copied').textContent=T("客户报价已复制。")}catch{if(q.value===s){q.focus();q.select();$('copied').textContent=T("已选中客户报价，请使用系统复制。")}}};
+function checked(item){
+ if(item?.version!==1||typeof item.name!=='string'||!item.name.trim()||item.name.length>100)throw Error(T("方案名称或备份格式无效。"));
+ const d=item.recipe;if(!d||!Array.isArray(d.rows)||fields.some(k=>typeof d[k]!=='string')||d.rows.some(r=>!r||keys.some(k=>typeof r[k]!=='string')))throw Error(T("配方字段不完整。"));
+ calc(d);return item;
+}
+function current(){return checked({version:1,name:$('plan').value.trim(),recipe:read()})}
+function saved(){const raw=localStorage.getItem(storeKey);if(raw===null)return [];const a=JSON.parse(raw);if(!Array.isArray(a))throw Error(T("本地方案格式异常。"));return a.map(checked)}
+function list(a){$('saved').replaceChildren();a.forEach(x=>$('saved').add(new Option(x.name,x.name)));if(!a.length)$('saved').add(new Option(T("暂无已存方案"),''));$('load').disabled=!a.length}
+function action(id,fn){$(id).onclick=()=>{try{fn()}catch(e){$('notice').textContent=T("操作未完成：")+(e.name==='Error'?e.message:T("无法读取或写入本地数据。"))+T(" 可使用 JSON 备份。")}}}
+action('save',()=>{const item=current(),a=saved(),i=a.findIndex(x=>x.name===item.name);if(i>=0&&!confirm(T("覆盖本机同名方案「")+item.name+T("」？")))return;
+ if(i>=0)a[i]=item;else a.push(item);localStorage.setItem(storeKey,JSON.stringify(a));const stored=saved();if(!stored.some(x=>JSON.stringify(x)===JSON.stringify(item)))throw Error(T("未能核实保存结果。"));list(stored);$('saved').value=item.name;$('notice').textContent=T("已保存到本机：")+item.name});
+action('load',()=>{const item=saved().find(x=>x.name===$('saved').value);if(!item)throw Error(T("未找到该方案。"));apply(item.recipe,item.name);show('recipe')});
+action('export',()=>{const item=current(),url=URL.createObjectURL(new Blob([JSON.stringify(item,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=item.name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);$('notice').textContent=T("已发起 JSON 下载，请在下载列表确认。")});
+$('import').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>2000000)throw Error(T("文件过大。"));const item=checked(JSON.parse(await file.text()));apply(item.recipe,item.name);$('notice').textContent=T("已载入备份：")+item.name+T("。可查看配方或保存到本机。")}catch(err){$('notice').textContent=T("导入失败：")+(err.name==='Error'?err.message:T("请选择有效的 JSON 配方备份。"))}finally{e.target.value=''}};
+$('pick').onclick=()=>$('import').click();
+document.addEventListener('input',e=>{if(e.target.dataset.sample)delete e.target.dataset.sample});
+$('language').onclick=()=>{
+ lang=lang==='en'?'zh-CN':'en';languageUI();refresh();$('notice').textContent='';$('langMsg').textContent='';
+ const noRecipes=$('saved').options[0];if(noRecipes&&!noRecipes.value)noRecipes.textContent=T('暂无已存方案');
+ try{localStorage.setItem('handcraft.language',lang)}catch{$('langMsg').textContent=T('语言偏好仅在本次打开时有效。')}
+};
+languageUI();applySample();show('recipe');try{list(saved())}catch{list([]);$('notice').textContent=T("本地方案不可用，可用 JSON 导入和导出。")}
+</script></html>
